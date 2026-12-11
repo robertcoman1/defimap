@@ -1,0 +1,233 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1036,
+          44.4275
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Piața Unirii",
+        "address": "Piața Unirii",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1016,
+          44.4357
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Universitate",
+        "address": "Bd. Regina Elisabeta",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0855,
+          44.4524
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Piața Victoriei",
+        "address": "Piața Victoriei",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0976,
+          44.4472
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Piața Romană",
+        "address": "Piața Romană",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0751,
+          44.4462
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Gara de Nord",
+        "address": "Piața Gării de Nord",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1031,
+          44.4363
+        ]
+      },
+      "properties": {
+        "name": "Teatrul Național București",
+        "address": "Bd. Nicolae Bălcescu 2",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0737,
+          44.4349
+        ]
+      },
+      "properties": {
+        "name": "Opera Națională București",
+        "address": "Bd. Mihail Kogălniceanu 70-72",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0973,
+          44.4413
+        ]
+      },
+      "properties": {
+        "name": "Ateneul Român",
+        "address": "Str. Benjamin Franklin 1-3",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0947,
+          44.438
+        ]
+      },
+      "properties": {
+        "name": "Sala Palatului",
+        "address": "Str. Ion Câmpineanu 28",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.088,
+          44.4433
+        ]
+      },
+      "properties": {
+        "name": "Sala Radio",
+        "address": "Str. General Berthelot 60-64",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.085,
+          44.5711
+        ]
+      },
+      "properties": {
+        "name": "Aeroportul Internațional Henri Coandă",
+        "address": "Calea Bucureștilor 224E, Otopeni",
+        "opening_hours": "24/7",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0516,
+          44.4353
+        ]
+      },
+      "properties": {
+        "name": "ETTI - Universitatea Politehnica",
+        "address": "Bd. Iuliu Maniu 1-3",
+        "opening_hours": "Mo-Fr 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    }
+  ]
+}

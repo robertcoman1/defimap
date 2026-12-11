@@ -1,0 +1,1202 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0500515,
+          44.469127
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Mureș",
+        "address": "Strada Mureș 18-24",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su,PH 07:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "node/6974530915"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1102181,
+          44.4690543
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Barbu Văcărescu",
+        "address": "Strada Barbu Văcărescu 164",
+        "opening_hours": "Mo-Sa 07:30-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "node/10904467979"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1125757,
+          44.460049
+        ]
+      },
+      "properties": {
+        "name": "Lidl",
+        "address": "",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "node/13912025259"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0947003,
+          44.5345033
+        ]
+      },
+      "properties": {
+        "name": "Defibrilator (OSM)",
+        "address": "",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": false,
+        "source": "osm",
+        "osm_id": "node/14439382417"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0433063,
+          44.4348131
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Iuliu Maniu",
+        "address": "Bulevardul Iuliu Maniu 8B",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/152237576"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1684343,
+          44.4259057
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Liviu Rebreanu",
+        "address": "Strada Liviu Rebreanu 19",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/154072450"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0483717,
+          44.4511028
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Sergent Ștefan Crișan",
+        "address": "Strada Sergent Ștefan Crișan 31",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/154161261"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.093931,
+          44.3868107
+        ]
+      },
+      "properties": {
+        "name": "Lidl Drumul Găzarului",
+        "address": "Drumul Găzarului 1",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/217416282"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1222757,
+          44.3765357
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Turnu Măgurele",
+        "address": "Strada Turnu Măgurele 230-232",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/219736200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1463997,
+          44.4506281
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Ziduri Între Vii",
+        "address": "Strada Ziduri Între Vii 24",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/226300959"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0161592,
+          44.427301
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Moinești",
+        "address": "Strada Moinești 63",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/227166940"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0801648,
+          44.4096654
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Doina",
+        "address": "Strada Doina 8",
+        "opening_hours": "Mo-Sa 07:30-21:00; Su 08:00-19:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/239585698"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1662999,
+          44.4380521
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Morarilor",
+        "address": "Șoseaua Morarilor 4",
+        "opening_hours": "Mo-Sa 07:00-22:00, Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/241531980"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.132767,
+          44.3895679
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Săvinești",
+        "address": "Strada Săvinești 2-4",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/313040113"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0327823,
+          44.4911317
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Bucureștii Noi",
+        "address": "Bulevardul Bucureștii Noi 111",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/368934810"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.17888,
+          44.4082187
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Theodor Pallady",
+        "address": "Bulevardul Theodor Pallady 30",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/378756970"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0312222,
+          44.4126322
+        ]
+      },
+      "properties": {
+        "name": "Lidl Prelungirea Ghencea",
+        "address": "Prelungirea Ghencea 15C-15E",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/389579516"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1233178,
+          44.4103741
+        ]
+      },
+      "properties": {
+        "name": "Lidl Intrarea Tarcău",
+        "address": "Intrarea Tarcău 13",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/405063049"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0071528,
+          44.4117825
+        ]
+      },
+      "properties": {
+        "name": "Lidl Prelungirea Ghencea",
+        "address": "Prelungirea Ghencea 88-92",
+        "opening_hours": "Mo-Sa 07:30-21:00; Su 08:00-19:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/411012625"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0308734,
+          44.4279205
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Timișoara",
+        "address": "Bulevardul Timișoara 42C",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/421032710"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0640506,
+          44.424949
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Sergent Ion Nuțu",
+        "address": "Strada Sergent Ion Nuțu 12",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/421096452"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0204104,
+          44.4448112
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Uverturii",
+        "address": "Bulevardul Uverturii 202-204",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/424186208"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0053377,
+          44.4308183
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Valea Cascadelor",
+        "address": "Strada Valea Cascadelor 3-5",
+        "opening_hours": "Mo-Sa 07:00-21:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/426414115"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.12455,
+          44.3887541
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Berceni",
+        "address": "Șoseaua Berceni 8",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/448343859"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1110447,
+          44.3751936
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Turnu Măgurele",
+        "address": "Strada Turnu Măgurele 16-24",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/448464028"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1438658,
+          44.444881
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Pantelimon",
+        "address": "Șoseaua Pantelimon 111A",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/481371932"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0559731,
+          44.4014837
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Teiuș",
+        "address": "Strada Teiuș 2",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/486951705"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1228615,
+          44.3694117
+        ]
+      },
+      "properties": {
+        "name": "Lidl Drumul Binelui",
+        "address": "Drumul Binelui 51",
+        "opening_hours": "Mo-Sa 07:30-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/515239434"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0943784,
+          44.4884569
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Căpitan Aviator Alexandru Șerbănescu",
+        "address": "Strada Căpitan Aviator Alexandru Șerbănescu 58A",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/545403732"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1497264,
+          44.407647
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Energeticienilor",
+        "address": "Bulevardul Energeticienilor 13-15",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/723981562"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0741763,
+          44.4155586
+        ]
+      },
+      "properties": {
+        "name": "Lidl Calea Rahovei",
+        "address": "Calea Rahovei 284",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/752283934"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1396193,
+          44.4160976
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Râmnicu Vâlcea",
+        "address": "Strada Râmnicu Vâlcea 12A",
+        "opening_hours": "Mo-Sa 07:30-21:00; Su 08:00-19:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/769890146"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1823882,
+          44.4219474
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Brățării",
+        "address": "Strada Brățării 2",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/808909019"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1991975,
+          44.4075323
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Theodor Pallady",
+        "address": "Bulevardul Theodor Pallady 51",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/846506577"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0625926,
+          44.4928338
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Străulești",
+        "address": "Șoseaua Străulești 69F",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/847711825"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1648841,
+          44.4471201
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Fundeni",
+        "address": "Șoseaua Fundeni 17-19",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 07:30-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/847717161"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0170934,
+          44.5149199
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua București-Târgoviște",
+        "address": "Șoseaua București-Târgoviște",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/860716621"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1558893,
+          44.4447636
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Pantelimon",
+        "address": "Șoseaua Pantelimon 161",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/906634626"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1406827,
+          44.4702427
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Gherghiței",
+        "address": "Strada Gherghiței 5",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/966016416"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.9930068,
+          44.4349065
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Iuliu Maniu",
+        "address": "Bulevardul Iuliu Maniu 432-442",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1010297067"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0714433,
+          44.3984923
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Sălaj",
+        "address": "Șoseaua Sălaj 241A",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1015930976"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0812326,
+          44.3920041
+        ]
+      },
+      "properties": {
+        "name": "Lidl Prelungirea Ferentari",
+        "address": "Prelungirea Ferentari 66-70",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1015933795"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1733039,
+          44.4350053
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Basarabia",
+        "address": "Bulevardul Basarabia 246",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1046596410"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0372474,
+          44.4645944
+        ]
+      },
+      "properties": {
+        "name": "Lidl Intrarea Godeni",
+        "address": "Intrarea Godeni 6-8",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1082652889"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.074155,
+          44.4200525
+        ]
+      },
+      "properties": {
+        "name": "Lidl Bulevardul Tudor Vladimirescu",
+        "address": "Bulevardul Tudor Vladimirescu 31",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1083124058"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0123948,
+          44.4151882
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Valea Oltului",
+        "address": "Strada Valea Oltului 63-67",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1134286331"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0579271,
+          44.386332
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Pucheni",
+        "address": "Strada Pucheni 216-220",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1175727448"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0428717,
+          44.3988299
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Alexandria",
+        "address": "Șoseaua Alexandria 164",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1191456780"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0908634,
+          44.3902265
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Toporași",
+        "address": "Strada Toporași 6A",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1315962729"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1613896,
+          44.404926
+        ]
+      },
+      "properties": {
+        "name": "Lidl Strada Ilioara",
+        "address": "Strada Ilioara 54",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1473548864"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1630679,
+          44.4784728
+        ]
+      },
+      "properties": {
+        "name": "Lidl Șoseaua Colentina",
+        "address": "Șoseaua Colentina 461",
+        "opening_hours": "Mo-Sa 07:00-22:00; Su 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "osm",
+        "osm_id": "way/1589161834"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1036,
+          44.4275
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Piața Unirii",
+        "address": "Piața Unirii",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1016,
+          44.4357
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Universitate",
+        "address": "Bd. Regina Elisabeta",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0855,
+          44.4524
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Piața Victoriei",
+        "address": "Piața Victoriei",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0976,
+          44.4472
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Piața Romană",
+        "address": "Piața Romană",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0751,
+          44.4462
+        ]
+      },
+      "properties": {
+        "name": "Stația de metrou Gara de Nord",
+        "address": "Piața Gării de Nord",
+        "opening_hours": "05:00-23:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1031,
+          44.4363
+        ]
+      },
+      "properties": {
+        "name": "Teatrul Național București",
+        "address": "Bd. Nicolae Bălcescu 2",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0737,
+          44.4349
+        ]
+      },
+      "properties": {
+        "name": "Opera Națională București",
+        "address": "Bd. Mihail Kogălniceanu 70-72",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0973,
+          44.4413
+        ]
+      },
+      "properties": {
+        "name": "Ateneul Român",
+        "address": "Str. Benjamin Franklin 1-3",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0947,
+          44.438
+        ]
+      },
+      "properties": {
+        "name": "Sala Palatului",
+        "address": "Str. Ion Câmpineanu 28",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.088,
+          44.4433
+        ]
+      },
+      "properties": {
+        "name": "Sala Radio",
+        "address": "Str. General Berthelot 60-64",
+        "opening_hours": "",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.085,
+          44.5711
+        ]
+      },
+      "properties": {
+        "name": "Aeroportul Internațional Henri Coandă",
+        "address": "Calea Bucureștilor 224E, Otopeni",
+        "opening_hours": "24/7",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0516,
+          44.4353
+        ]
+      },
+      "properties": {
+        "name": "ETTI - Universitatea Politehnica",
+        "address": "Bd. Iuliu Maniu 1-3",
+        "opening_hours": "Mo-Fr 08:00-20:00",
+        "access": "public",
+        "indoor": true,
+        "source": "dsu_manual",
+        "osm_id": null
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function NavBar() {
-  const { user, role, logout } = useAuth();
+  const { user, role, displayName, logout } = useAuth();
 
   return (
     <nav className="navbar">
@@ -14,7 +14,7 @@ export default function NavBar() {
       {role === "admin" && <NavLink to="/dashboard">Dashboard</NavLink>}
       <span className="spacer" />
       {user ? (
-        <button onClick={logout}>Ieșire ({user.displayName || user.email})</button>
+        <button onClick={logout}>Ieșire ({displayName})</button>
       ) : (
         <NavLink to="/login">Autentificare</NavLink>
       )}

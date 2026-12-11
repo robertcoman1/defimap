@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -14,26 +14,29 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [role, setRole] = useState(null);
+  const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(isFirebaseConfigured);
+  const pendingDisplayName = useRef(null);
 
   useEffect(() => {
     if (!isFirebaseConfigured) return;
     return onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
-      setRole(firebaseUser ? await ensureUserProfile(firebaseUser) : null);
+      setProfile(firebaseUser ? await ensureUserProfile(firebaseUser, pendingDisplayName.current) : null);
       setLoading(false);
     });
   }, []);
 
   const value = {
     user,
-    role,
+    role: profile?.role ?? null,
+    displayName: profile?.displayName || user?.email,
     loading,
     register: async (email, password, displayName) => {
+      // onAuthStateChanged creates the profile before updateProfile resolves, so it reads the name from here.
+      pendingDisplayName.current = displayName;
       const { user: created } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(created, { displayName });
-      await ensureUserProfile({ ...created, displayName });
     },
     login: (email, password) => signInWithEmailAndPassword(auth, email, password),
     loginWithGoogle: () => signInWithPopup(auth, googleProvider),
@@ -47,15 +50,15 @@ export function useAuth() {
   return useContext(AuthContext);
 }
 
-async function ensureUserProfile(firebaseUser) {
+async function ensureUserProfile(firebaseUser, pendingDisplayName) {
   const ref = doc(db, "users", firebaseUser.uid);
   const snapshot = await getDoc(ref);
-  if (snapshot.exists()) return snapshot.data().role;
-  await setDoc(ref, {
-    displayName: firebaseUser.displayName ?? "",
+  if (snapshot.exists()) return snapshot.data();
+  const profile = {
+    displayName: firebaseUser.displayName ?? pendingDisplayName ?? "",
     email: firebaseUser.email,
     role: "user",
-    createdAt: serverTimestamp(),
-  });
-  return "user";
+  };
+  await setDoc(ref, { ...profile, createdAt: serverTimestamp() });
+  return profile;
 }

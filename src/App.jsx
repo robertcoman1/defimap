@@ -14,6 +14,10 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<LoginPage mode="register" />} />
         <Route
+          path="/report/:aedId"
+          element={<ProtectedRoute><PlaceholderPage title="Raportează o problemă" owner="Oana Dima" /></ProtectedRoute>}
+        />
+        <Route
           path="/my-reports"
           element={<ProtectedRoute><PlaceholderPage title="Raportările mele" owner="Oana Dima" /></ProtectedRoute>}
         />

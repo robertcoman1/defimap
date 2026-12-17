@@ -7,20 +7,21 @@ import Search from "@arcgis/core/widgets/Search";
 import Locate from "@arcgis/core/widgets/Locate";
 import Legend from "@arcgis/core/widgets/Legend";
 import Expand from "@arcgis/core/widgets/Expand";
+import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
 import { BUCHAREST_CENTER } from "../lib/arcgis";
 import { createAedLayer, syncAedLayer } from "./aedLayer";
 
-const AedMap = forwardRef(function AedMap({ aeds, displayTime, onMapClick }, ref) {
+const AedMap = forwardRef(function AedMap({ aeds, displayTime, isNow, onMapClick, onPopupAction }, ref) {
   const containerRef = useRef(null);
   const viewRef = useRef(null);
   const overlayRef = useRef(null);
   const aedLayerRef = useRef(null);
   const syncQueue = useRef(Promise.resolve());
-  const onMapClickRef = useRef(onMapClick);
+  const callbacks = useRef({ onMapClick, onPopupAction });
 
   useEffect(() => {
-    onMapClickRef.current = onMapClick;
-  }, [onMapClick]);
+    callbacks.current = { onMapClick, onPopupAction };
+  }, [onMapClick, onPopupAction]);
 
   useEffect(() => {
     const aedLayer = createAedLayer();
@@ -35,12 +36,18 @@ const AedMap = forwardRef(function AedMap({ aeds, displayTime, onMapClick }, ref
       content: new Legend({ view, layerInfos: [{ layer: aedLayer, title: "AED-uri" }] }),
       expandTooltip: "Legendă",
     }), "bottom-right");
-    const clickHandle = view.on("click", (event) => onMapClickRef.current?.(event.mapPoint));
+    const handles = [
+      view.on("click", (event) => callbacks.current.onMapClick?.(event.mapPoint)),
+      reactiveUtils.on(() => view.popup, "trigger-action", ({ action }) => {
+        const aedId = view.popup.selectedFeature?.attributes?.aedId;
+        if (aedId) callbacks.current.onPopupAction?.(action.id, aedId);
+      }),
+    ];
 
     viewRef.current = view;
     aedLayerRef.current = aedLayer;
     return () => {
-      clickHandle.remove();
+      handles.forEach((handle) => handle.remove());
       view.destroy();
     };
   }, []);
@@ -48,11 +55,11 @@ const AedMap = forwardRef(function AedMap({ aeds, displayTime, onMapClick }, ref
   useEffect(() => {
     const layer = aedLayerRef.current;
     syncQueue.current = syncQueue.current
-      .then(() => syncAedLayer(layer, aeds, displayTime))
+      .then(() => syncAedLayer(layer, aeds, displayTime, isNow))
       .catch((error) => {
         if (!layer.destroyed) console.error("AED layer update failed", error);
       });
-  }, [aeds, displayTime]);
+  }, [aeds, displayTime, isNow]);
 
   useImperativeHandle(ref, () => ({
     showRoute(from, aed, routeGeometry) {
@@ -72,6 +79,7 @@ const AedMap = forwardRef(function AedMap({ aeds, displayTime, onMapClick }, ref
           symbol: { type: "simple-line", color: "#2563eb", width: 4 },
         }));
       }
+      viewRef.current?.closePopup();
       viewRef.current?.goTo(overlay.graphics.toArray());
     },
     clearOverlay() {

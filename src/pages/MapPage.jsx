@@ -11,7 +11,14 @@ export default function MapPage() {
   const [awaitingMapClick, setAwaitingMapClick] = useState(false);
   const [aeds, setAeds] = useState([]);
 
+  const [now, setNow] = useState(() => new Date());
+
   useEffect(() => watchAeds(setAeds), []);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   async function findNearestAed(position) {
     setMessage("Caut cel mai apropiat AED...");
@@ -58,7 +65,7 @@ export default function MapPage() {
 
   return (
     <div className="map-page">
-      <AedMap ref={mapRef} aeds={aeds} onMapClick={handleMapClick} />
+      <AedMap ref={mapRef} aeds={aeds} displayTime={now} onMapClick={handleMapClick} />
       {message && <div className="status">{message}</div>}
       <div className="emergency-bar">
         <button className="emergency" onClick={startEmergency}>Urgență – cel mai apropiat AED</button>

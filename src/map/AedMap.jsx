@@ -5,10 +5,12 @@ import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import Graphic from "@arcgis/core/Graphic";
 import Search from "@arcgis/core/widgets/Search";
 import Locate from "@arcgis/core/widgets/Locate";
+import Legend from "@arcgis/core/widgets/Legend";
+import Expand from "@arcgis/core/widgets/Expand";
 import { BUCHAREST_CENTER } from "../lib/arcgis";
 import { createAedLayer, syncAedLayer } from "./aedLayer";
 
-const AedMap = forwardRef(function AedMap({ aeds, onMapClick }, ref) {
+const AedMap = forwardRef(function AedMap({ aeds, displayTime, onMapClick }, ref) {
   const containerRef = useRef(null);
   const viewRef = useRef(null);
   const overlayRef = useRef(null);
@@ -28,6 +30,11 @@ const AedMap = forwardRef(function AedMap({ aeds, onMapClick }, ref) {
 
     view.ui.add(new Search({ view }), "top-right");
     view.ui.add(new Locate({ view }), "top-left");
+    view.ui.add(new Expand({
+      view,
+      content: new Legend({ view, layerInfos: [{ layer: aedLayer, title: "AED-uri" }] }),
+      expandTooltip: "Legendă",
+    }), "bottom-right");
     const clickHandle = view.on("click", (event) => onMapClickRef.current?.(event.mapPoint));
 
     viewRef.current = view;
@@ -41,11 +48,11 @@ const AedMap = forwardRef(function AedMap({ aeds, onMapClick }, ref) {
   useEffect(() => {
     const layer = aedLayerRef.current;
     syncQueue.current = syncQueue.current
-      .then(() => syncAedLayer(layer, aeds))
+      .then(() => syncAedLayer(layer, aeds, displayTime))
       .catch((error) => {
         if (!layer.destroyed) console.error("AED layer update failed", error);
       });
-  }, [aeds]);
+  }, [aeds, displayTime]);
 
   useImperativeHandle(ref, () => ({
     showRoute(from, aed, routeGeometry) {

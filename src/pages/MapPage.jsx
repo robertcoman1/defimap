@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AedMap from "../map/AedMap";
-import { getAvailableAeds } from "../services/aedService";
+import { getAvailableAeds, watchAeds } from "../services/aedService";
 import { openAedsAt } from "../analysis/openingHours";
 import { loadGeometryOperators, nearestCandidates } from "../analysis/coverage";
 import { shortestWalkingRoute } from "../analysis/routing";
@@ -9,6 +9,9 @@ export default function MapPage() {
   const mapRef = useRef(null);
   const [message, setMessage] = useState("");
   const [awaitingMapClick, setAwaitingMapClick] = useState(false);
+  const [aeds, setAeds] = useState([]);
+
+  useEffect(() => watchAeds(setAeds), []);
 
   async function findNearestAed(position) {
     setMessage("Caut cel mai apropiat AED...");
@@ -55,7 +58,7 @@ export default function MapPage() {
 
   return (
     <div className="map-page">
-      <AedMap ref={mapRef} onMapClick={handleMapClick} />
+      <AedMap ref={mapRef} aeds={aeds} onMapClick={handleMapClick} />
       {message && <div className="status">{message}</div>}
       <div className="emergency-bar">
         <button className="emergency" onClick={startEmergency}>Urgență – cel mai apropiat AED</button>

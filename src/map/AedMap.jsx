@@ -1,31 +1,19 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import Map from "@arcgis/core/Map";
 import MapView from "@arcgis/core/views/MapView";
-import GeoJSONLayer from "@arcgis/core/layers/GeoJSONLayer";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import Graphic from "@arcgis/core/Graphic";
 import Search from "@arcgis/core/widgets/Search";
 import Locate from "@arcgis/core/widgets/Locate";
 import { BUCHAREST_CENTER } from "../lib/arcgis";
+import { createAedLayer, syncAedLayer } from "./aedLayer";
 
-const aedPopup = {
-  title: "{name}",
-  content: `
-    <b>Adresă:</b> {address}<br/>
-    <b>Program:</b> {opening_hours}<br/>
-    <b>Acces:</b> {access}<br/>
-    <b>Sursă:</b> {source}`,
-};
-
-const aedRenderer = {
-  type: "simple",
-  symbol: { type: "simple-marker", color: "#16a34a", size: 10, outline: { color: "white", width: 1.5 } },
-};
-
-const AedMap = forwardRef(function AedMap({ onMapClick }, ref) {
+const AedMap = forwardRef(function AedMap({ aeds, onMapClick }, ref) {
   const containerRef = useRef(null);
   const viewRef = useRef(null);
   const overlayRef = useRef(null);
+  const aedLayerRef = useRef(null);
+  const syncQueue = useRef(Promise.resolve());
   const onMapClickRef = useRef(onMapClick);
 
   useEffect(() => {
@@ -33,12 +21,7 @@ const AedMap = forwardRef(function AedMap({ onMapClick }, ref) {
   }, [onMapClick]);
 
   useEffect(() => {
-    const aedLayer = new GeoJSONLayer({
-      url: "/data/aed_initial.geojson",
-      title: "AED-uri",
-      popupTemplate: aedPopup,
-      renderer: aedRenderer,
-    });
+    const aedLayer = createAedLayer();
     overlayRef.current = new GraphicsLayer();
     const map = new Map({ basemap: "arcgis/streets", layers: [aedLayer, overlayRef.current] });
     const view = new MapView({ container: containerRef.current, map, center: BUCHAREST_CENTER, zoom: 12 });
@@ -48,11 +31,21 @@ const AedMap = forwardRef(function AedMap({ onMapClick }, ref) {
     const clickHandle = view.on("click", (event) => onMapClickRef.current?.(event.mapPoint));
 
     viewRef.current = view;
+    aedLayerRef.current = aedLayer;
     return () => {
       clickHandle.remove();
       view.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    const layer = aedLayerRef.current;
+    syncQueue.current = syncQueue.current
+      .then(() => syncAedLayer(layer, aeds))
+      .catch((error) => {
+        if (!layer.destroyed) console.error("AED layer update failed", error);
+      });
+  }, [aeds]);
 
   useImperativeHandle(ref, () => ({
     showRoute(from, aed, routeGeometry) {

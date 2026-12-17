@@ -23,11 +23,27 @@ export async function getAvailableAeds() {
   return loadInitialAeds();
 }
 
+// Firestore is the source of truth; the initial GeoJSON is shown until the first import fills it.
 export function watchAeds(onChange) {
-  if (!isFirebaseConfigured) return () => {};
-  return onSnapshot(aeds, (snapshot) =>
-    onChange(snapshot.docs.map((d) => ({ id: d.id, ...fromFirestore(d.data()) }))),
+  let stopped = false;
+  const showInitialAeds = () => loadInitialAeds().then((initial) => !stopped && onChange(initial));
+
+  if (!isFirebaseConfigured) {
+    showInitialAeds();
+    return () => { stopped = true; };
+  }
+  const unsubscribe = onSnapshot(
+    aeds,
+    (snapshot) => {
+      if (snapshot.empty) showInitialAeds();
+      else onChange(snapshot.docs.map((d) => ({ id: d.id, ...fromFirestore(d.data()) })));
+    },
+    showInitialAeds,
   );
+  return () => {
+    stopped = true;
+    unsubscribe();
+  };
 }
 
 export async function updateAed(aedId, changes) {
@@ -52,6 +68,7 @@ export async function loadInitialAeds() {
     openingHours: feature.properties.opening_hours,
     access: feature.properties.access,
     indoor: feature.properties.indoor,
+    source: feature.properties.source,
     status: "functional",
     lng: feature.geometry.coordinates[0],
     lat: feature.geometry.coordinates[1],

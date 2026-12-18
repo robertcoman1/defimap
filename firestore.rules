@@ -23,7 +23,9 @@ service cloud.firestore {
 
     match /reports/{reportId} {
       allow create: if signedIn() && request.resource.data.userId == request.auth.uid
-        && request.resource.data.status == 'pending';
+        && request.resource.data.status == 'pending'
+        && request.resource.data.type in ['new_aed', 'missing', 'defect', 'inaccessible', 'wrong_hours']
+        && request.resource.data.description is string && request.resource.data.description.size() >= 10;
       allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin() || isAedOwner(resource.data.aedId));
       allow update: if isAdmin() || isAedOwner(resource.data.aedId);
       allow delete: if isAdmin();

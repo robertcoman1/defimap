@@ -3,6 +3,7 @@ import {
   collection,
   doc,
   GeoPoint,
+  getDoc,
   getDocs,
   onSnapshot,
   query,
@@ -24,6 +25,14 @@ export async function getAvailableAeds() {
     }
   }
   return loadInitialAeds();
+}
+
+export async function getAed(aedId) {
+  if (isFirebaseConfigured) {
+    const snapshot = await getDoc(doc(db, "aeds", aedId));
+    if (snapshot.exists()) return { id: snapshot.id, ...fromFirestore(snapshot.data()) };
+  }
+  return (await loadInitialAeds()).find((aed) => aed.id === aedId) ?? null;
 }
 
 // Firestore is the source of truth; the initial GeoJSON is shown until the first import fills it.
@@ -71,6 +80,7 @@ export async function createReport(report) {
   return addDoc(collection(db, "reports"), {
     ...report,
     status: "pending",
+    reviewedBy: null,
     createdAt: serverTimestamp(),
   });
 }

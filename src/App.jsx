@@ -5,6 +5,7 @@ import MapPage from "./pages/MapPage";
 import LoginPage from "./pages/LoginPage";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import AdminPage from "./pages/AdminPage";
+import ReportProblemPage from "./pages/ReportProblemPage";
 
 export default function App() {
   return (
@@ -16,7 +17,7 @@ export default function App() {
         <Route path="/register" element={<LoginPage mode="register" />} />
         <Route
           path="/report/:aedId"
-          element={<ProtectedRoute><PlaceholderPage title="Raportează o problemă" owner="Oana Dima" /></ProtectedRoute>}
+          element={<ProtectedRoute><ReportProblemPage /></ProtectedRoute>}
         />
         <Route
           path="/my-reports"

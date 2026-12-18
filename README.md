@@ -21,7 +21,7 @@ Stack: React + Vite, ArcGIS Maps SDK for JavaScript (`@arcgis/core`), Firebase (
    - Firestore: create the database (region `eur3`).
 5. Link the CLI to the project: `firebase login`, then `firebase use --add` (this updates `.firebaserc`).
 6. Deploy the rules and indexes: `firebase deploy --only firestore`
-7. Start the app: `npm run dev`, then open http://localhost:5173
+7. Start the app: `./start.sh` (or `npm run dev`), then open http://localhost:5173
 
 To make a user an admin, open Firestore and set `users/{uid}.role` to `admin`.
 

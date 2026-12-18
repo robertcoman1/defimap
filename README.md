@@ -33,6 +33,8 @@ To make a user an admin, open Firestore and set `users/{uid}.role` to `admin`.
 | `npm run build` | Build to `dist/` |
 | `npm run lint` | Run oxlint |
 | `npm run data:aeds` | Rebuild `public/data/aed_initial.geojson` from OpenStreetMap (Lidl stores + AED nodes) and `scripts/manual_aeds.geojson` |
+| `npm run data:sectors` | Rebuild `public/data/sectoare.geojson` (the 6 sectors) from OpenStreetMap |
+| `npm run data:population -- <file.tif>` | Rebuild `public/data/population_grid.geojson` (250 m cells, `population` and `sector` fields) from a population GeoTIFF |
 | `npm run emulators` | Start the local Auth + Firestore emulators (set `VITE_USE_FIREBASE_EMULATORS=true`) |
 | `npm run deploy` | Build and deploy to Firebase Hosting |
 
@@ -54,5 +56,9 @@ firestore.rules       role and owner checks for every write
 ## Data to complete
 
 - `scripts/manual_aeds.geojson`: check the coordinates and add the remaining metro stations, then run `npm run data:aeds`.
-- `public/data/population_grid.geojson`: export a 250 m grid from WorldPop with a `population` field.
-- `public/data/sectoare.geojson`: add the 6 sector polygons.
+
+## Data sources
+
+- `sectoare.geojson`: OpenStreetMap boundary relations `Sector 1` to `Sector 6` (ODbL).
+- `population_grid.geojson`: GHSL GHS-POP 2025, 3 arc-second WGS84 tile `R5_C21` (EU JRC, CC BY 4.0), summed into 250 m cells and clipped to the sectors.
+  Download: https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/

@@ -4,6 +4,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import MapPage from "./pages/MapPage";
 import LoginPage from "./pages/LoginPage";
 import PlaceholderPage from "./pages/PlaceholderPage";
+import AdminPage from "./pages/AdminPage";
 
 export default function App() {
   return (
@@ -27,7 +28,7 @@ export default function App() {
         />
         <Route
           path="/admin"
-          element={<ProtectedRoute roles={["admin"]}><PlaceholderPage title="Panou admin" owner="Oana Dima" /></ProtectedRoute>}
+          element={<ProtectedRoute roles={["admin"]}><AdminPage /></ProtectedRoute>}
         />
         <Route
           path="/dashboard"

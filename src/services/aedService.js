@@ -2,16 +2,19 @@ import {
   addDoc,
   collection,
   doc,
+  GeoPoint,
   getDocs,
   onSnapshot,
   query,
   serverTimestamp,
   updateDoc,
   where,
+  writeBatch,
 } from "firebase/firestore";
 import { db, isFirebaseConfigured } from "../lib/firebase";
 
 const aeds = collection(db, "aeds");
+const BATCH_LIMIT = 500;
 
 export async function getAvailableAeds() {
   if (isFirebaseConfigured) {
@@ -50,6 +53,20 @@ export async function updateAed(aedId, changes) {
   await updateDoc(doc(db, "aeds", aedId), { ...changes, updatedAt: serverTimestamp() });
 }
 
+// Creates only the missing AEDs, so a second run does not overwrite edits made in the app.
+export async function importInitialAeds() {
+  const existingIds = new Set((await getDocs(aeds)).docs.map((d) => d.id));
+  const missing = (await loadInitialAeds()).filter((aed) => !existingIds.has(aed.id));
+  for (let start = 0; start < missing.length; start += BATCH_LIMIT) {
+    const batch = writeBatch(db);
+    for (const aed of missing.slice(start, start + BATCH_LIMIT)) {
+      batch.set(doc(db, "aeds", aed.id), toFirestore(aed));
+    }
+    await batch.commit();
+  }
+  return { created: missing.length, skipped: existingIds.size };
+}
+
 export async function createReport(report) {
   return addDoc(collection(db, "reports"), {
     ...report,
@@ -61,18 +78,49 @@ export async function createReport(report) {
 export async function loadInitialAeds() {
   const response = await fetch("/data/aed_initial.geojson");
   const geojson = await response.json();
-  return geojson.features.map((feature, index) => ({
-    id: feature.properties.osm_id ?? `initial-${index}`,
-    name: feature.properties.name,
-    address: feature.properties.address,
-    openingHours: feature.properties.opening_hours,
-    access: feature.properties.access,
-    indoor: feature.properties.indoor,
-    source: feature.properties.source,
+  return geojson.features.map(({ properties, geometry }) => ({
+    id: initialAedId(properties),
+    name: properties.name,
+    address: properties.address,
+    openingHours: properties.opening_hours,
+    access: properties.access,
+    indoor: properties.indoor,
+    source: properties.source,
+    osmId: properties.osm_id ?? null,
     status: "functional",
-    lng: feature.geometry.coordinates[0],
-    lat: feature.geometry.coordinates[1],
+    lng: geometry.coordinates[0],
+    lat: geometry.coordinates[1],
   }));
+}
+
+export function toGeoPoint({ lat, lng }) {
+  return new GeoPoint(lat, lng);
+}
+
+// Firestore IDs cannot contain "/", so "node/123" becomes "node-123".
+function initialAedId(properties) {
+  if (properties.osm_id) return properties.osm_id.replace("/", "-");
+  const slug = properties.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return `manual-${slug.replace(/^-|-$/g, "")}`;
+}
+
+function toFirestore(aed) {
+  return {
+    name: aed.name,
+    location: toGeoPoint(aed),
+    address: aed.address ?? "",
+    openingHours: aed.openingHours ?? "",
+    is247: aed.openingHours?.trim() === "24/7",
+    access: aed.access ?? "public",
+    indoor: Boolean(aed.indoor),
+    status: aed.status,
+    padsExpiry: null,
+    batteryExpiry: null,
+    ownerId: null,
+    source: aed.source,
+    osmId: aed.osmId,
+    updatedAt: serverTimestamp(),
+  };
 }
 
 function fromFirestore(data) {

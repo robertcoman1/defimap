@@ -25,6 +25,10 @@ Stack: React + Vite, ArcGIS Maps SDK for JavaScript (`@arcgis/core`), Firebase (
 
 To make a user an admin, open Firestore and set `users/{uid}.role` to `admin`.
 
+Import the AEDs once: sign in as an admin, open **Admin**, and click **Importă AED-urile inițiale**. The import creates only the missing AEDs (document ID `node-<osm id>` or `manual-<name>`), so you can run it again after `npm run data:aeds`.
+
+Report photos are resized in the browser and saved in the report as a small JPEG data URL (`photoUrl`), because Firebase Storage needs the paid Blaze plan.
+
 ## Scripts
 
 | Command | Action |

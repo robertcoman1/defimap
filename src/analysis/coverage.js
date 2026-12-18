@@ -2,8 +2,9 @@ import Point from "@arcgis/core/geometry/Point";
 import * as geodesicBuffer from "@arcgis/core/geometry/operators/geodesicBufferOperator";
 import * as geodeticDistance from "@arcgis/core/geometry/operators/geodeticDistanceOperator";
 import * as union from "@arcgis/core/geometry/operators/unionOperator";
+import * as difference from "@arcgis/core/geometry/operators/differenceOperator";
 
-const WALKING_SPEED_M_PER_MIN = 80;
+export const WALKING_SPEED_M_PER_MIN = 80;
 
 export async function loadGeometryOperators() {
   if (!geodesicBuffer.geodesicBufferIsLoaded()) await geodesicBuffer.geodesicBufferLoad();
@@ -33,4 +34,9 @@ export function coverageArea(aed, walkingMinutes = 3) {
 export function totalCoverage(aeds, walkingMinutes = 3) {
   const areas = aeds.map((aed) => coverageArea(aed, walkingMinutes)).filter(Boolean);
   return areas.length ? union.unionExecuteMany(areas) : null;
+}
+
+export function uncoveredArea(cityBoundary, coverage) {
+  if (!cityBoundary) return null;
+  return coverage ? difference.differenceExecute(cityBoundary, coverage) : cityBoundary;
 }

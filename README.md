@@ -43,10 +43,11 @@ public/data/          aed_initial, population_grid, sectoare (GeoJSON, served by
 scripts/              data build script + manual DSU / Red Cross AED locations
 src/lib/              Firebase and ArcGIS configuration
 src/context/          authentication and roles (user / owner / admin)
-src/services/         Firestore access (aeds, reports)
-src/map/              ArcGIS map component
-src/analysis/         opening hours, coverage (buffer + union), walking route, placement Web Worker
-src/pages/            map + emergency button, login / register, placeholders for the other pages
+src/services/         Firestore access (aeds, reports), GeoJSON reference data (population grid, sectors)
+src/map/              ArcGIS map component, AED layer (status colours, popup, actions)
+src/analysis/         opening hours, coverage (buffer, union, uncovered zones), walking route, placement Web Worker
+src/components/       nav bar, protected route, analysis panel, hour slider
+src/pages/            map + emergency button + analysis mode, login / register, placeholders for the other pages
 firestore.rules       role and owner checks for every write
 ```
 

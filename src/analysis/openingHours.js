@@ -13,3 +13,7 @@ export function isOpenAt(openingHours, date = new Date()) {
 export function openAedsAt(aeds, date = new Date()) {
   return aeds.filter((aed) => isOpenAt(aed.openingHours, date));
 }
+
+export function availableAedsAt(aeds, date = new Date()) {
+  return openAedsAt(aeds.filter((aed) => aed.status === "functional"), date);
+}

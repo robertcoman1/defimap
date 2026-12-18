@@ -21,11 +21,11 @@ export default function App() {
         />
         <Route
           path="/my-reports"
-          element={<ProtectedRoute><PlaceholderPage title="Raportările mele" owner="Oana Dima" /></ProtectedRoute>}
+          element={<ProtectedRoute><PlaceholderPage title="Raportările mele" /></ProtectedRoute>}
         />
         <Route
           path="/my-aeds"
-          element={<ProtectedRoute roles={["owner", "admin"]}><PlaceholderPage title="AED-urile mele" owner="Oana Dima" /></ProtectedRoute>}
+          element={<ProtectedRoute roles={["owner", "admin"]}><PlaceholderPage title="AED-urile mele" /></ProtectedRoute>}
         />
         <Route
           path="/admin"
@@ -33,7 +33,7 @@ export default function App() {
         />
         <Route
           path="/dashboard"
-          element={<ProtectedRoute roles={["admin"]}><PlaceholderPage title="Dashboard" owner="Robert Coman" /></ProtectedRoute>}
+          element={<ProtectedRoute roles={["admin"]}><PlaceholderPage title="Dashboard" /></ProtectedRoute>}
         />
       </Routes>
     </div>
